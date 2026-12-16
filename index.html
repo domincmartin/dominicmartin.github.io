@@ -362,22 +362,34 @@
       display: flex; align-items: flex-end; justify-content: space-between;
       margin-bottom: 4rem;
     }
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      gap: 1.5rem;
-    }
-    .project-card {
-      border-radius: 1.5rem;
-      overflow: hidden;
-      position: relative;
-      background: var(--gray);
-      cursor: none;
-    }
-    .project-card:nth-child(1) { grid-column: span 7; }
-    .project-card:nth-child(2) { grid-column: span 5; }
-    .project-card:nth-child(3) { grid-column: span 5; }
-    .project-card:nth-child(4) { grid-column: span 7; }
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 1.5rem;
+}
+.project-card {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  border-radius: 1.5rem;
+  overflow: hidden;
+  position: relative;
+  background: var(--gray);
+  cursor: none;
+  transition: transform 0.3s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-4px);
+}
+
+/* Balanced 5-card bento layout: 2 on top, 3 on bottom */
+.project-card:nth-child(1),
+.project-card:nth-child(2) { grid-column: span 6; }
+
+.project-card:nth-child(3),
+.project-card:nth-child(4),
+.project-card:nth-child(5) { grid-column: span 4; }
 
 .project-img {
   aspect-ratio: 16/10;
@@ -386,34 +398,29 @@
   justify-content: center;
   position: relative;
   overflow: hidden;
-  transition: transform 0.4s ease;
 }
 
-/* Pastel card backgrounds */
+/* Pastel card backgrounds for all 5 cards */
 .project-card:nth-child(1) .project-img { background: #FFE0EC; }
 .project-card:nth-child(2) .project-img { background: #E0F0FF; }
 .project-card:nth-child(3) .project-img { background: #FFF5D6; }
 .project-card:nth-child(4) .project-img { background: #E0FFE8; }
+.project-card:nth-child(5) .project-img { background: #EFE3FF; }
 
-/* Controls the icon size */
-.project-img svg,
-.project-img img {
-  width: 64px;
-  height: 64px;
-  object-fit: contain;
+.project-img svg {
+  width: 60px;
+  height: 60px;
   transition: transform 0.3s ease;
 }
 
-.project-card:hover .project-img svg,
-.project-card:hover .project-img img {
+.project-card:hover .project-img svg {
   transform: scale(1.12);
 }
 
-    .project-card:hover .project-img { transform: scale(1.03); }
-    .project-img-bg {
-      position: absolute; inset: 0;
-      transition: transform 0.4s ease;
-    }
+.project-card:hover .project-link {
+  background: var(--pink);
+  transform: scale(1.1);
+}
 
     .project-img-label {
       position: relative; z-index: 1;
@@ -596,7 +603,8 @@
       .project-card:nth-child(1),
       .project-card:nth-child(2),
       .project-card:nth-child(3),
-      .project-card:nth-child(4) { grid-column: span 12; }
+      .project-card:nth-child(4) 
+      .project-card:nth-child(5) { grid-column: span 12; }
       .exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
       .projects-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
       nav { padding: 1rem 5vw; }
