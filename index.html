@@ -379,16 +379,36 @@
     .project-card:nth-child(3) { grid-column: span 5; }
     .project-card:nth-child(4) { grid-column: span 7; }
 
-    .project-img {
-      aspect-ratio: 16/10;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 0.8rem;
-      color: rgba(13,13,13,0.3);
-      letter-spacing: 0.05em;
-      position: relative;
-      overflow: hidden;
-      transition: transform 0.4s ease;
-    }
+.project-img {
+  aspect-ratio: 16/10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.4s ease;
+}
+
+/* Pastel card backgrounds */
+.project-card:nth-child(1) .project-img { background: #FFE0EC; }
+.project-card:nth-child(2) .project-img { background: #E0F0FF; }
+.project-card:nth-child(3) .project-img { background: #FFF5D6; }
+.project-card:nth-child(4) .project-img { background: #E0FFE8; }
+
+/* Controls the icon size */
+.project-img svg,
+.project-img img {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+
+.project-card:hover .project-img svg,
+.project-card:hover .project-img img {
+  transform: scale(1.12);
+}
+
     .project-card:hover .project-img { transform: scale(1.03); }
     .project-img-bg {
       position: absolute; inset: 0;
